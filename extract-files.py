@@ -11,10 +11,9 @@ from extract_utils_camera.module import ExtractUtilsCameraModule
 
 
 blob_fixups: blob_fixups_user_type = {
-    'vendor/etc/init/vendor.noth.hardware.camera-service.rc': blob_fixup()
-        .regex_replace(r'\n\s*task_profiles NtCamAlgoCapacity', ''),
-    'vendor/lib64/vendor.noth.hardware.camera-service-impl.so': blob_fixup()
-        .add_needed('libui_shim.so'),
+    'system_ext/lib64/libofflineproc_jni.so': (
+        blob_fixup().add_needed('libofflineproc_shim.so')
+    ),
 }  # fmt: skip
 
 

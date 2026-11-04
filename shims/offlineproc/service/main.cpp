@@ -24,10 +24,8 @@ using android::hardware::camera2::impl::CameraMetadataNative;
 namespace {
 
 /*
- * Nothing OS hosts this service in cameraserver and backs it with
- * /vendor/lib64/libofflinepostprocclient.so. Phone (3a) firmware does not ship
- * that library, so on stock every session fails initOffline() with -EINVAL and
- * NTCamera keeps processing inside the camera HAL. Reproduce exactly that.
+ * Stock cameraserver references media.offline and libofflinepostprocclient.so.
+ * This compatibility service deliberately reports unavailable initialization.
  */
 class OfflineProcService : public BnOfflineProcService {
   public:
