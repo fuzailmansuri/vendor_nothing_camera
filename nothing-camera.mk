@@ -3,17 +3,17 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+$(call soong_config_set,camera,package_name,com.nothing.camera)
+$(call soong_config_set_bool,nothing_camera,asteroids,true)
+
 PRODUCT_PACKAGES += \
-    ntcam_offlineproc \
+    NTCamera \
+    libntcam_client \
     libntcam_session_shim \
-    libofflineproc_shim \
     libglyph_lights_shim
 
 PRODUCT_COPY_FILES += \
     vendor/nothing/camera/configs/init.nothing.camera.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.nothing.camera.rc
-
-PRODUCT_COPY_FILES += \
-    vendor/nothing/camera/configs/public.libraries-nothing.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries-nothing.txt
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     persist.vendor.camera.privapp.list=com.nothing.camera \
