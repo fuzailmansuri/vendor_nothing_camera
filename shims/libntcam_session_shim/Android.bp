@@ -28,4 +28,7 @@ cc_prebuilt_library_shared {
     ],
     compile_multilib: "64",
     soc_specific: true,
+    // Prebuilt links against Android 17 @LIBCAMERA_METADATA symbol versions;
+    // bionic accepts unversioned Android 16 QPR2 libcamera_metadata at runtime.
+    check_elf_files: false,
 }

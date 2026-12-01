@@ -146,8 +146,6 @@ cc_prebuilt_library_shared {
                 "libnativewindow",
                 "libpermission",
                 "libutils",
-                "libcameracompatbilityinfo",
-                "lib-camera-compatibility-info-api",
                 "libc++",
                 "libc",
                 "libm",
