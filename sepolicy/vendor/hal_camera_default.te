@@ -34,10 +34,10 @@ allow hal_camera_default vendor_qdsp_device:chr_file { read open };
 
 # memfd shared buffers between the algorithm service and Nothing Camera
 # processes (INtCamSession image/parameter transport).
-allow vendor_hal_noth_camera platform_app:memfd_file { read write getattr map };
-allow vendor_hal_noth_camera system_app:memfd_file { read write getattr map };
-allow platform_app vendor_hal_noth_camera:memfd_file { read write getattr map };
-allow system_app vendor_hal_noth_camera:memfd_file { read write getattr map };
+type hal_camera_default_tmpfs, file_type;
+tmpfs_domain(hal_camera_default)
+allow vendor_hal_noth_camera appdomain_tmpfs:file { read write getattr map };
+allow { platform_app system_app } hal_camera_default_tmpfs:file { read write getattr map };
 
 # Calibration/settings files owned by the camera app data dir. app_data_file
 # may not be traversed by a non-appdomain (domain.te neverallow), so the app
