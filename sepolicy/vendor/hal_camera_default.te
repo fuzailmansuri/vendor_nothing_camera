@@ -7,7 +7,6 @@ hal_server_domain(hal_camera_default, vendor_hal_noth_camera)
 hal_attribute_service(vendor_hal_noth_camera, vendor_hal_noth_camera_service)
 
 hal_client_domain(platform_app, vendor_hal_noth_camera)
-hal_client_domain(platform_app_36, vendor_hal_noth_camera)
 hal_client_domain(system_app, vendor_hal_noth_camera)
 
 # hal_client_domain/hal_server_domain only assign attributes; the client->server
@@ -36,10 +35,8 @@ allow hal_camera_default vendor_qdsp_device:chr_file { read open };
 # memfd shared buffers between the algorithm service and Nothing Camera
 # processes (INtCamSession image/parameter transport).
 allow vendor_hal_noth_camera platform_app:memfd_file { read write getattr map };
-allow vendor_hal_noth_camera platform_app_36:memfd_file { read write getattr map };
 allow vendor_hal_noth_camera system_app:memfd_file { read write getattr map };
 allow platform_app vendor_hal_noth_camera:memfd_file { read write getattr map };
-allow platform_app_36 vendor_hal_noth_camera:memfd_file { read write getattr map };
 allow system_app vendor_hal_noth_camera:memfd_file { read write getattr map };
 
 # Calibration/settings files owned by the camera app data dir. app_data_file
