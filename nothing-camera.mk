@@ -14,7 +14,8 @@ PRODUCT_PACKAGES += \
     ntcam_offlineproc
 
 PRODUCT_COPY_FILES += \
-    vendor/nothing/camera/configs/init.nothing.camera.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.nothing.camera.rc
+    vendor/nothing/camera/configs/init.nothing.camera.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.nothing.camera.rc \
+    vendor/nothing/camera/configs/preinstalled-packages-com.nothing.camera.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/preinstalled-packages-com.nothing.camera.xml
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     persist.vendor.camera.privapp.list=com.nothing.camera \
