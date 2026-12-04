@@ -1,0 +1,28 @@
+//
+// SPDX-FileCopyrightText: Paranoid Android
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_defaults {
+    name: "libcamera_identity_shim_defaults",
+    compile_multilib: "64",
+    srcs: ["camera_identity_shim.cpp"],
+    shared_libs: ["libdl"],
+    // Take priority over libc for every library in the process, including dlopen()ed ones.
+    ldflags: ["-Wl,-z,global"],
+}
+
+// Needed by the camera provider and vendor.noth.hardware.camera-service
+cc_library_shared {
+    name: "libcamera_identity_shim",
+    defaults: ["libcamera_identity_shim_defaults"],
+    vendor: true,
+}
+
+// Needed by NTCamera's system_ext JNI libraries when global identity props are spoofed
+cc_library_shared {
+    name: "libcamera_identity_shim_system_ext",
+    defaults: ["libcamera_identity_shim_defaults"],
+    stem: "libcamera_identity_shim",
+    system_ext_specific: true,
+}
