@@ -10,6 +10,8 @@ PRODUCT_PACKAGES += \
     NTCamera \
     libntcam_client \
     libntcam_session_shim \
+    libcamera_identity_shim \
+    libcamera_identity_shim_system_ext \
     libglyph_lights_shim
 
 PRODUCT_COPY_FILES += \
