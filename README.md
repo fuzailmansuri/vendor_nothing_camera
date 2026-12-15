@@ -75,7 +75,6 @@ blobs that belong to the device.
 | `libntcam_client` | system_ext client library `libofflineproc_jni` links against |
 | `app/libarcsoft_dehaze.so` | compatible engine retained from the previous APK and bundled by the Asteroids genrule |
 | `shims/libntcam_session_shim` | prebuilt, see below |
-| `shims/libglyph_lights_shim` | wraps `vendor.qti.hardware.lights.service` (`ILights`) to expose Nothing Camera glyph light IDs `105`, `106`, and `120` via `ILightsExtension` |
 | `vendor.noth.hardware.camera-service` | Nothing's algorithm HAL (`INtCamService`), run in `hal_camera_default` (QTI camera provider domain) |
 | `sepolicy/` | Mirrors the stock policy for the above, plus the `platform_app`/`platform_app_36` client rules |
 
@@ -131,7 +130,7 @@ Add these to the device's `extract-files.py` so they survive re-extraction:
 ```python
 lib_fixups = {
     ...
-    ('libntcam_session_shim', 'libglyph_lights_shim'): lib_fixup_remove,  # modules live here, keep the device buildable without them
+    ('libntcam_session_shim',): lib_fixup_remove,  # modules live here, keep the device buildable without them
 }
 
 blob_fixups = {
@@ -151,9 +150,6 @@ blob_fixups = {
     # CamX selects the Nothing pipeline.
     'vendor/bin/hw/vendor.qti.camera.provider-service_64': blob_fixup()
         .add_needed('libntcam_session_shim.so'),
-    # Load libglyph_lights_shim so NTCamera can drive glyph lights via LightsManager.
-    'vendor/bin/hw/vendor.qti.hardware.lights.service': blob_fixup()
-        .add_needed('libglyph_lights_shim.so'),
     # Portrait: fall back to the /data/vendor/camera calibration files.
     'vendor/lib64/camera/node/com.nothing.node.bokehhdr.so': blob_fixup()
         .binary_regex_replace(b'\xb7\x83\x5d\xf8\x77\xf1\xff\xb4', b'\xb7\x83\x5d\xf8\xb7\xf6\xff\xb4'),
@@ -181,7 +177,7 @@ this repo, outside the device's soong namespace.
 - Fuzail Mansuri - original NT-cam port and the NTCamera bytecode
   patches,
   [9982113fcf](https://github.com/fuzailmansuri/NT-cam/commit/9982113fcf4e60ba6d4c7c76e73f1f28ce8b5ac6)
-- rbnj - `libglyph_lights_shim` and repository sanitization
+- rbnj - repository sanitization and the former `libglyph_lights_shim`
 - Stock Nothing OS firmware (permissions, SELinux policy, reference binaries) from
   [leddaz-dump-stash/nothing_asteroids_dump@6c10386180](https://github.com/leddaz-dump-stash/nothing_asteroids_dump/tree/6c10386180c83031c983f569c3c956ebfe8a9c27)
 - Current C5.0 camera drop from

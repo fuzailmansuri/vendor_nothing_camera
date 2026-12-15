@@ -11,8 +11,7 @@ PRODUCT_PACKAGES += \
     libntcam_client \
     libntcam_session_shim \
     libcamera_identity_shim \
-    libcamera_identity_shim_system_ext \
-    libglyph_lights_shim
+    libcamera_identity_shim_system_ext
 
 PRODUCT_COPY_FILES += \
     vendor/nothing/camera/configs/init.nothing.camera.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.nothing.camera.rc
