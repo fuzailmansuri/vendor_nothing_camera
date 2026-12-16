@@ -51,4 +51,7 @@ android_app_import {
     required: [
         "libofflineproc_jni",
     ],
+    dex_preopt: {
+        enabled: false,
+    },
 }
