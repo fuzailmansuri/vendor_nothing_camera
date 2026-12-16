@@ -51,4 +51,11 @@ android_app_import {
     required: [
         "libofflineproc_jni",
     ],
+    // dex2oat rejects the original dex files, only the device fixup makes them fit.
+    dex_preopt: {
+        enabled: select(soong_config_variable("nothing_camera", "asteroids"), {
+            true: true,
+            default: false,
+        }),
+    },
 }
