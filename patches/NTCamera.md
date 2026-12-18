@@ -1,7 +1,7 @@
 # NTCamera C5.0 compatibility changes
 
-Source: [Asteroids_C5.0-261106-1007](https://github.com/spike0en/nothing_archive/releases/tag/Asteroids_C5.0-261106-1007),
-NTCamera **17.0.00.78.04**, version code `170007804`, eight DEX files.
+Source: [Asteroids_C5.0-261209-1815](https://github.com/spike0en/nothing_archive/releases/tag/Asteroids_C5.0-261209-1815),
+NTCamera **17.0.01.11.01**, version code `170011101`, six DEX files.
 
 ## Extraction patch
 
@@ -30,8 +30,8 @@ already catches `Exception`/`Error`, and `AbstractModeImpl$1` handles invalid
 queries. Review the new methods when updating; do not blindly transplant every
 old APK hunk or its register numbers.
 
-The stock APK SHA1 is `8ca1c7afb3154d57f0d879520e69f4091ac9a441`; after the
-extraction patch it is `5d3a69b33738e9aab66f8c5bb42e3dfec8952723`. Both appear in
+The stock APK SHA1 is `b732cd70c1adcaeaf55c861072745dde4d5fd6c6`; after the
+extraction patch it is `fa9453d834b6acda5f2eb8628718275e3a93c277`. Both appear in
 `proprietary-files.txt`. The fixed hash belongs to the APK encoded by the
 repository's bundled apktool; refreshing a patch/tool requires verifying and
 updating the result hash too.
@@ -55,9 +55,9 @@ engine described below; normal platform signing remains owned by
 `android_app_import`.
 
 Input `classes5.dex` SHA256:
-`4f4ef741ef88751b9eadc56cffbab1b0b772d8903d9b3d87931c5e9cd6e98310`.
+`e6b6cb8ecc263001a123ea6f5b6f8d0a465c67daa2be800941759f5ce865b301`.
 Profile-fixed SHA256:
-`0c7429603a2f336e30e9ad766a6f9c5b8389a4913c2973772bd2395f520d131b`.
+`d970daabe5f1d3936a3850893b83a5a77246346cf45a2d004a12aa61bc9c9006`.
 Offsets and instruction bytes live in `app/patch_ntcamera.py` and must be
 relocated from the actual methods for the next APK release.
 
@@ -68,7 +68,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s app -p 'test_patch_ntc
 ```
 
 The five tests cover limited byte changes and valid DEX checksums, idempotence,
-rejection of changed/truncated bytecode, preservation of the other seven DEX
+rejection of changed/truncated bytecode, preservation of the other DEX
 files/native libraries/resources/manifest, exact dehaze-engine insertion without
 duplicates, rejection of an unknown engine before writing, and refusal to
 overwrite either input.

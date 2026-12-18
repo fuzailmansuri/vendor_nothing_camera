@@ -46,7 +46,9 @@ class CameraProfilePatchTest(unittest.TestCase):
             output = Path(directory) / "camera.apk"
             patch.patch_apk(self.apk, output, self.engine)
             with zipfile.ZipFile(self.apk) as source, zipfile.ZipFile(output) as result:
-                self.assertEqual(len([n for n in result.namelist() if n.endswith(".dex")]), 8)
+                self.assertEqual(*(
+                    [n for n in apk.namelist() if n.endswith(".dex")] for apk in (source, result)
+                ))
                 for name in result.namelist():
                     if name == "classes5.dex":
                         continue

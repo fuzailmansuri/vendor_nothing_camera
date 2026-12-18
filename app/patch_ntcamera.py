@@ -12,16 +12,16 @@ import zlib
 
 
 # shortcut: pinned C5.0 bytecode, refresh this patch when the camera APK changes.
-DEX_SHA256 = "4f4ef741ef88751b9eadc56cffbab1b0b772d8903d9b3d87931c5e9cd6e98310"
-PATCHED_DEX_SHA256 = "0c7429603a2f336e30e9ad766a6f9c5b8389a4913c2973772bd2395f520d131b"
-PATCH_OFFSET = 5734104
-ORIGINAL = bytes.fromhex("7120a86427000c07")
+DEX_SHA256 = "e6b6cb8ecc263001a123ea6f5b6f8d0a465c67daa2be800941759f5ce865b301"
+PATCHED_DEX_SHA256 = "d970daabe5f1d3936a3850893b83a5a77246346cf45a2d004a12aa61bc9c9006"
+PATCH_OFFSET = 5952500
+ORIGINAL = bytes.fromhex("7120aa6427000c07")
 # ProductConfig.<clinit>: use the existing "Asteroids" string instead of ro.product.device.
-REPLACEMENT = bytes.fromhex("1a07971b00000000")
+REPLACEMENT = bytes.fromhex("1a07431c00000000")
 # FeatureConfigParser.initPropertyValue: keep ConfigMapAsteroids[Plus] selection.
-FEATURE_OFFSET = 5690478
-FEATURE_ORIGINAL = bytes.fromhex("7120a86432000c02")
-FEATURE_REPLACEMENT = bytes.fromhex("1a02971b00000000")
+FEATURE_OFFSET = 5908830
+FEATURE_ORIGINAL = bytes.fromhex("7120aa6432000c02")
+FEATURE_REPLACEMENT = bytes.fromhex("1a02431c00000000")
 # C5.0 omits the engine; its dehaze wrapper differs from our previous APK only by build ID.
 DEHAZE_SHA256 = "f26695afd804a162932796b709f153e870d9e9fafc454b3f456bf960ff80e086"
 DEHAZE_MEMBER = "lib/arm64-v8a/libarcsoft_dehaze.so"

@@ -9,31 +9,6 @@ soong_namespace {
 }
 
 cc_prebuilt_library_shared {
-    name: "libcameradecision",
-    owner: "nothing",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libcameradecision.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libQnnHtpV73Stub",
     owner: "nothing",
     strip: {
@@ -50,6 +25,31 @@ cc_prebuilt_library_shared {
                 "libdl",
                 "libcdsprpc",
                 "liblog",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcameradecision",
+    owner: "nothing",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcameradecision.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
             ],
         },
     },
@@ -172,6 +172,7 @@ cc_prebuilt_library_shared {
                 "proprietary/system_ext/lib64/libofflineproc_jni.so",
             ],
             shared_libs: [
+                "libcamera_identity_shim_system_ext",
                 "libandroid_runtime",
                 "libutils",
                 "libbinder",

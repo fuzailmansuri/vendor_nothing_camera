@@ -6,8 +6,8 @@ Nothing Camera (`com.nothing.camera`) for the Nothing Phone (3a) / (3a) Pro
 (asteroids), as a drop-in extract-utils vendor repository.
 Clone to `vendor/nothing/camera` and run `git lfs pull`.
 
-The current drop uses Nothing OS `Asteroids_C5.0-261106-1007`, including
-NTCamera **17.0.00.78.04** (version code `170007804`). The APK targets SDK 36.
+The current drop uses Nothing OS `Asteroids_C5.0-261209-1815`, including
+NTCamera **17.0.01.11.01** (version code `170011101`). The APK targets SDK 36.
 
 ## Integration
 
@@ -103,8 +103,8 @@ is renamed to match. The algorithm-service V1 manifest is copied from stock's
 
 Extraction applies [NTCamera-C5.0.patch](patches/NTCamera-C5.0.patch).
 The APK entry records both its stock SHA1
-(`8ca1c7afb3154d57f0d879520e69f4091ac9a441`) and fixed SHA1
-(`5d3a69b33738e9aab66f8c5bb42e3dfec8952723`), so a stale patched APK is not
+(`b732cd70c1adcaeaf55c861072745dde4d5fd6c6`) and fixed SHA1
+(`fa9453d834b6acda5f2eb8628718275e3a93c277`), so a stale patched APK is not
 mistaken for the current input. Refresh both hashes and review the patch when
 changing releases. [NTCamera.md](patches/NTCamera.md) also describes the separate
 Asteroids profile fixup performed by `app/patch_ntcamera.py`. That fixup also
@@ -185,6 +185,6 @@ this repo, outside the device's soong namespace.
 - Stock Nothing OS firmware (permissions, SELinux policy, reference binaries) from
   [leddaz-dump-stash/nothing_asteroids_dump@6c10386180](https://github.com/leddaz-dump-stash/nothing_asteroids_dump/tree/6c10386180c83031c983f569c3c956ebfe8a9c27)
 - Current C5.0 camera drop from
-  [spike0en/nothing_archive: Asteroids_C5.0-261106-1007](https://github.com/spike0en/nothing_archive/releases/tag/Asteroids_C5.0-261106-1007).
+  [spike0en/nothing_archive: Asteroids_C5.0-261209-1815](https://github.com/spike0en/nothing_archive/releases/tag/Asteroids_C5.0-261209-1815).
   The extracted system, system_ext, vendor and odm images matched the release's
   published SHA256 checksums.
