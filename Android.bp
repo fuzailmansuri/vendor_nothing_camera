@@ -132,6 +132,7 @@ cc_prebuilt_library_shared {
                 "proprietary/system_ext/lib64/libntcam_client.so",
             ],
             shared_libs: [
+                "libntcam_client_shim",
                 "android.hardware.common.fmq-V1-cpp",
                 "android.hardware.common-V2-cpp",
                 "camera_platform_flags_c_lib",

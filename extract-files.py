@@ -27,7 +27,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libcamera_client.so', 'libntcam_client.so')
         .add_needed('libcamera_identity_shim.so'),
     'system_ext/lib64/libntcam_client.so': blob_fixup()
-        .fix_soname(),
+        .fix_soname()
+        .add_needed('libntcam_client_shim.so'),
     'vendor/etc/init/vendor.noth.hardware.camera-service.rc': blob_fixup()
         .regex_replace(r'\n\s*task_profiles NtCamAlgoCapacity', ''),
     # Keep the camera working when the phone's model or manufacturer is spoofed.

@@ -9,6 +9,7 @@ $(call soong_config_set_bool,nothing_camera,asteroids,true)
 PRODUCT_PACKAGES += \
     NTCamera \
     libntcam_client \
+    libntcam_client_shim \
     libntcam_session_shim \
     libcamera_identity_shim \
     libcamera_identity_shim_system_ext \
