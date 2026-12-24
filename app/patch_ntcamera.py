@@ -13,7 +13,7 @@ import zlib
 
 # shortcut: pinned C5.0 bytecode, refresh this patch when the camera APK changes.
 DEX_SHA256 = "4f4ef741ef88751b9eadc56cffbab1b0b772d8903d9b3d87931c5e9cd6e98310"
-PATCHED_DEX_SHA256 = "0c7429603a2f336e30e9ad766a6f9c5b8389a4913c2973772bd2395f520d131b"
+PATCHED_DEX_SHA256 = "ee5ee7c279f61ba6da5bd3ee92e8f7cd40ce5d02ce0fc824ce97e5548e0e07c3"
 PATCH_OFFSET = 5734104
 ORIGINAL = bytes.fromhex("7120a86427000c07")
 # ProductConfig.<clinit>: use the existing "Asteroids" string instead of ro.product.device.
@@ -25,6 +25,26 @@ FEATURE_REPLACEMENT = bytes.fromhex("1a02971b00000000")
 # C5.0 omits the engine; its dehaze wrapper differs from our previous APK only by build ID.
 DEHAZE_SHA256 = "f26695afd804a162932796b709f153e870d9e9fafc454b3f456bf960ff80e086"
 DEHAZE_MEMBER = "lib/arm64-v8a/libarcsoft_dehaze.so"
+# The dex files say version 035, but five interfaces have private methods. Those are only allowed
+# from 037 on, so dex2oat refuses to compile the app ahead of time.
+OLD_DEX_MAGIC = b"dex\n035\0"
+DEX_MAGIC = b"dex\n037\0"
+
+
+def finish_dex(dex):
+    """Write the version, signature and checksum of a changed dex file."""
+    dex[:8] = DEX_MAGIC
+    dex[12:32] = hashlib.sha1(dex[32:]).digest()
+    struct.pack_into("<I", dex, 8, zlib.adler32(dex[12:]) & 0xffffffff)
+    return bytes(dex)
+
+
+def raise_dex_version(data):
+    if data[:8] == DEX_MAGIC:
+        return data
+    if data[:8] != OLD_DEX_MAGIC:
+        raise ValueError("Unexpected NTCamera dex version; check if it still has to be raised")
+    return finish_dex(bytearray(data))
 
 
 def patch_dex(data):
@@ -39,11 +59,10 @@ def patch_dex(data):
     patched = bytearray(data)
     patched[PATCH_OFFSET:PATCH_OFFSET + 8] = REPLACEMENT
     patched[FEATURE_OFFSET:FEATURE_OFFSET + 8] = FEATURE_REPLACEMENT
-    patched[12:32] = hashlib.sha1(patched[32:]).digest()
-    struct.pack_into("<I", patched, 8, zlib.adler32(patched[12:]) & 0xffffffff)
+    patched = finish_dex(patched)
     if hashlib.sha256(patched).hexdigest() != PATCHED_DEX_SHA256:
         raise ValueError("NTCamera device patch produced unexpected bytecode")
-    return bytes(patched)
+    return patched
 
 
 def resolve_source(source):
@@ -70,7 +89,11 @@ def patch_apk(source, output, dehaze_library):
     if hashlib.sha256(engine).hexdigest() != DEHAZE_SHA256:
         raise ValueError("Unexpected dehaze engine; review its camera compatibility")
     with zipfile.ZipFile(source) as original:
-        dex = patch_dex(original.read("classes5.dex"))
+        dex = {
+            name: patch_dex(original.read(name)) if name == "classes5.dex"
+            else raise_dex_version(original.read(name))
+            for name in original.namelist() if name.endswith(".dex")
+        }
         has_engine = DEHAZE_MEMBER in original.namelist()
         if has_engine and original.read(DEHAZE_MEMBER) != engine:
             raise ValueError("NTCamera already contains a different dehaze engine")
@@ -84,7 +107,7 @@ def patch_apk(source, output, dehaze_library):
                     or name.endswith((".SF", ".RSA", ".DSA", ".EC"))
                 ):
                     continue
-                patched.writestr(member, dex if name == "classes5.dex" else original.read(name))
+                patched.writestr(member, dex[name] if name in dex else original.read(name))
             if not has_engine:
                 # Match the stock wrapper's ZIP packaging; android_app_import aligns/signs it.
                 member = original.getinfo("lib/arm64-v8a/libdehaze.so")

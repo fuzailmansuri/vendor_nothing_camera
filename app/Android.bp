@@ -32,14 +32,17 @@ ntcamera_device_genrule {
     },
 }
 
-// Skip build-time dexpreopt: Android 17 dex2oat aborts on R8-obfuscated Compose interfaces.
+// dex2oat rejects the original dex files, only the device fixup makes them fit.
 android_app_import {
     name: "NTCamera",
     owner: "nothing",
     apk: ":NTCameraDeviceApk",
     certificate: "platform",
     dex_preopt: {
-        enabled: false,
+        enabled: select(soong_config_variable("nothing_camera", "asteroids"), {
+            true: true,
+            default: false,
+        }),
     },
     privileged: true,
     system_ext_specific: true,
