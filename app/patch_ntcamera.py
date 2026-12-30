@@ -4,7 +4,6 @@
 
 import argparse
 import hashlib
-import os
 from pathlib import Path
 import struct
 import zipfile
@@ -46,24 +45,7 @@ def patch_dex(data):
     return bytes(patched)
 
 
-def resolve_source(source):
-    src = Path(source)
-    if src.exists():
-        return src
-    if src.is_symlink():
-        target = os.readlink(source)
-        for anchor in [Path.cwd(), Path(__file__).resolve()]:
-            anchor_str = str(anchor)
-            if "/out/" in anchor_str:
-                root = Path(anchor_str.split("/out/")[0])
-                candidate = (root / src.parent / target).resolve()
-                if candidate.exists():
-                    return candidate
-    return src
-
-
 def patch_apk(source, output, dehaze_library):
-    source = resolve_source(source)
     if Path(output).resolve() in (Path(source).resolve(), Path(dehaze_library).resolve()):
         raise ValueError("Camera inputs must remain unchanged")
     engine = Path(dehaze_library).read_bytes()

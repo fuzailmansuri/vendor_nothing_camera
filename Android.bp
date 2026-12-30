@@ -238,3 +238,8 @@ cc_prebuilt_binary {
     relative_install_path: "hw",
     soc_specific: true,
 }
+
+filegroup {
+    name: "NTCameraSourceApk",
+    srcs: ["proprietary/system_ext/priv-app/NTCamera/NTCamera.apk"],
+}

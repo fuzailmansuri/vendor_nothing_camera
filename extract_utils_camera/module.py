@@ -32,3 +32,15 @@ class ExtractUtilsCameraModule(ExtractUtilsModule):
         for proprietary_file in self.proprietary_files:
             vendor_path = self.proprietary_file_vendor_path(proprietary_file)
             remove_dir_contents(vendor_path)
+
+    def write_makefiles(self, legacy: bool, extract_factory: bool):
+        super().write_makefiles(legacy, extract_factory)
+        # sbox copies symlinks verbatim. Declare the actual APK as a build input.
+        bp_path = path.join(self.vendor_path, 'Android.bp')
+        with open(bp_path, 'a', encoding='utf-8') as bp:
+            bp.write(
+                '\nfilegroup {\n'
+                '    name: "NTCameraSourceApk",\n'
+                '    srcs: ["proprietary/system_ext/priv-app/NTCamera/NTCamera.apk"],\n'
+                '}\n'
+            )
